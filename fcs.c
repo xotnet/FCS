@@ -21,10 +21,10 @@ oid fcsEncrypt(char* buf, int bufSize, char* key, int keySize) {
                 char operand = key[i%keySize] & key[randKeyIndex % keySize];
                 buf[i] ^= key[keyExponent%keySize] ^ operand;
 
-                /*int index = key[i%keySize]%bufSize;
+                int index = key[i%keySize]%bufSize;
                 char temp = buf[i];
                 buf[i] = buf[index];
-                buf[index] = temp;*/
+                buf[index] = temp;
         }
         for (int i = 0; i<bufSize; ++i) {
                 int index = key[i%keySize] * key[(i+3)%keySize];
@@ -38,10 +38,10 @@ void fcsDecrypt(char* buf, int bufSize, char* key, int keySize) {
                 buf[index%bufSize] -= index + buf[(index+1)%bufSize];
         }
         for (int i = bufSize-1; i>=0; --i) {
-                /*int index = key[i%keySize]%bufSize;
+            	int index = key[i%keySize]%bufSize;
                 char temp = buf[index];
                 buf[index] = buf[i];
-                buf[i] = temp;*/
+                buf[i] = temp;
 
                 int indexFromKey = key[(i+1)%keySize] + key[(i+2)%keySize];
                 int keyExponent = (key[0] | (key[i%keySize] << 16)) + i;

@@ -52,7 +52,7 @@ void fcs_encrypt(unsigned char* buf, int bufSize, unsigned char* key, int keySiz
         }
         for (int i = 0; i<bufSize; ++i) {
             int index = key[i%keySize] * key[(i+3)%keySize];
-            buf[index%bufSize] += index + buf[(index+1)%bufSize];
+            buf[index%bufSize] += (index+1)%bufSize == i ? 7 : index + buf[(index+1)%bufSize];
         }
     }
 }
@@ -61,7 +61,7 @@ void fcs_decrypt(unsigned char* buf, int bufSize, unsigned char* key, int keySiz
     for (int round = 15; round >= 0; --round) {
         for (int i = bufSize-1; i>=0; --i) {
             int index = key[i%keySize] * key[(i+3)%keySize];
-            buf[index%bufSize] -= index + buf[(index+1)%bufSize];
+            buf[index%bufSize] -= (index+1)%bufSize == i ? 7 : index + buf[(index+1)%bufSize];
         }
         for (int i = bufSize-1; i>=0; --i) {
             int indexFromKey = key[(i+1)%keySize] + key[(i+2)%keySize];
